@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Employee Details using ng-repeat</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-app="myApp">
+  <div ng-controller="myCtrl">
+    <h2>Employee Details</h2>
+    <table border="1" cellpadding="8">
+      <tr><th>Employee Name</th><th>Employee ID</th><th>PIN Code</th><th>Address</th></tr>
+      <tr ng-repeat="employee in employees">
+        <td>{{employee.name}}</td><td>{{employee.id}}</td><td>{{employee.pin}}</td><td>{{employee.address}}</td>
+      </tr>
+    </table>
+  </div>
+  <script>
+    const app = angular.module("myApp", []);
+    app.controller("myCtrl", function($scope) {
+      $scope.employees = [
+        { name: "Rahul", id: 101, pin: "411001", address: "Pune" },
+        { name: "Amit", id: 102, pin: "400001", address: "Mumbai" },
+        { name: "Sneha", id: 103, pin: "422001", address: "Nashik" }
+      ];
+    });
+  </script>
+</body>
+</html>

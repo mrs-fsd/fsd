@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Games using AngularJS</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-app="myApp">
+  <div ng-controller="myCtrl" ng-init="message='Click the button to display games'">
+    <h2>Games List</h2>
+    <p ng-bind="message"></p>
+    <button ng-click="showGames()">Show Games</button>
+    <ul ng-show="visible">
+      <li ng-repeat="game in games">{{game}}</li>
+    </ul>
+  </div>
+  <script>
+    const app = angular.module("myApp", []);
+    app.controller("myCtrl", function($scope) {
+      $scope.games = ["Cricket", "Football", "Hockey", "Basketball", "Tennis"];
+      $scope.visible = false;
+      $scope.showGames = function() {
+        $scope.message = "Available Games:";
+        $scope.visible = true;
+      };
+    });
+  </script>
+</body>
+</html>

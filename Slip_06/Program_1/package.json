@@ -1,0 +1,12 @@
+{
+  "name": "slip-program-1",
+  "version": "1.0.0",
+  "description": "Program 1 - Express Products Create and Read",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Fetch Details using ng-repeat</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-app="myApp">
+  <div ng-controller="myCtrl">
+    <h2>Details using ng-repeat (Employee Example)</h2>
+    <table border="1" cellpadding="8">
+      <tr><th>ID</th><th>Name</th><th>Salary</th></tr>
+      <tr ng-repeat="employee in employees">
+        <td>{{employee.id}}</td><td>{{employee.name}}</td><td>{{employee.salary}}</td>
+      </tr>
+    </table>
+  </div>
+  <script>
+    const app = angular.module("myApp", []);
+    app.controller("myCtrl", function($scope) {
+      $scope.employees = [
+        { id: 1, name: "Rahul", salary: 25000 },
+        { id: 2, name: "Amit", salary: 30000 },
+        { id: 3, name: "Sneha", salary: 35000 }
+      ];
+    });
+  </script>
+</body>
+</html>

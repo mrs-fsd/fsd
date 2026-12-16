@@ -1,0 +1,10 @@
+{
+  "name": "slip-program-1",
+  "version": "1.0.0",
+  "description": "Program 1 - JavaScript Find Company",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {}
+}
