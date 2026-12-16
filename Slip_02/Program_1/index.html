@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Bank Details using ng-repeat</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-app="myApp">
+  <div ng-controller="myCtrl">
+    <h2>Bank Details</h2>
+    <table border="1" cellpadding="8">
+      <tr><th>Bank Name</th><th>MICR Code</th><th>IFSC Code</th><th>Address</th></tr>
+      <tr ng-repeat="bank in banks">
+        <td>{{bank.name}}</td><td>{{bank.micr}}</td><td>{{bank.ifsc}}</td><td>{{bank.address}}</td>
+      </tr>
+    </table>
+  </div>
+  <script>
+    const app = angular.module("myApp", []);
+    app.controller("myCtrl", function($scope) {
+      $scope.banks = [
+        { name: "SBI", micr: "400002001", ifsc: "SBIN0001234", address: "Pune" },
+        { name: "HDFC", micr: "411240002", ifsc: "HDFC0001234", address: "Mumbai" },
+        { name: "ICICI", micr: "411229003", ifsc: "ICIC0001234", address: "Nashik" }
+      ];
+    });
+  </script>
+</body>
+</html>

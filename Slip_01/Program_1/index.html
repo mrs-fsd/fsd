@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>AngularJS Addition</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-app="myApp">
+  <div ng-controller="myCtrl" ng-init="num1=10; num2=20">
+    <h2>Addition of Two Numbers</h2>
+    <label>First number: <input type="number" ng-model="num1"></label><br><br>
+    <label>Second number: <input type="number" ng-model="num2"></label><br><br>
+    <button ng-click="add()" ng-disabled="num1 === null || num2 === null">Add</button>
+    <p ng-show="showResult">Result: <strong ng-bind="result"></strong></p>
+  </div>
+  <script>
+    const app = angular.module("myApp", []);
+    app.controller("myCtrl", function($scope) {
+      $scope.showResult = false;
+      $scope.add = function() {
+        $scope.result = Number($scope.num1) + Number($scope.num2);
+        $scope.showResult = true;
+      };
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "slip-program-2",
+  "version": "1.0.0",
+  "description": "Program 2 - Node.js Multiple Files Async/Await",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {}
+}
