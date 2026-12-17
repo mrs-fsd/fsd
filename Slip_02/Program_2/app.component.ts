@@ -1,12 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
 
 interface ApiUser {
   id: number;
   name: string;
   email: string;
+  city: string;
 }
 
 @Component({
@@ -14,34 +14,58 @@ interface ApiUser {
   standalone: true,
   imports: [CommonModule],
   template: `
-    <h2>Users from API</h2>
-    <p *ngIf="loading">Loading...</p>
-    <p *ngIf="errorMessage">{{ errorMessage }}</p>
-    <ul>
-      <li *ngFor="let user of users">{{ user.name }} - {{ user.email }}</li>
-    </ul>
+    <h2>Students Information</h2>
+
+    <table border="1" cellpadding="10">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>City</th>
+      </tr>
+
+      <tr *ngFor="let user of users">
+        <td>{{ user.id }}</td>
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.city }}</td>
+      </tr>
+    </table>
   `
 })
-export class AppComponent implements OnInit {
-  users: ApiUser[] = [];
-  loading = true;
-  errorMessage = '';
+export class AppComponent {
 
-  constructor(private http: HttpClient) {}
+  users: ApiUser[] = [
+    {
+      id: 1,
+      name: 'Rahul',
+      email: 'rahul@gmail.com',
+      city: 'Pune'
+    },
+    {
+      id: 2,
+      name: 'Akash',
+      email: 'akash@gmail.com',
+      city: 'Mumbai'
+    },
+    {
+      id: 3,
+      name: 'Rohit',
+      email: 'rohit@gmail.com',
+      city: 'Nashik'
+    },
+    {
+      id: 4,
+      name: 'Amit',
+      email: 'amit@gmail.com',
+      city: 'Nagpur'
+    },
+    {
+      id: 5,
+      name: 'Sagar',
+      email: 'sagar@gmail.com',
+      city: 'Pune'
+    }
+  ];
 
-  ngOnInit(): void {
-    const users$: Observable<ApiUser[]> =
-      this.http.get<ApiUser[]>('https://jsonplaceholder.typicode.com/users');
-
-    users$.subscribe({
-      next: data => {
-        this.users = data;
-        this.loading = false;
-      },
-      error: () => {
-        this.errorMessage = 'Unable to fetch data from API.';
-        this.loading = false;
-      }
-    });
-  }
 }
