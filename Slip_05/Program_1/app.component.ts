@@ -1,13 +1,20 @@
+
 import { Component } from '@angular/core';
-import { StudentComponent } from './student.component';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [StudentComponent],
+  imports: [FormsModule],
   template: `
-    <h1>Parent Component</h1>
-    <app-student [name]="'Rahul'" [age]="22"></app-student>
+    <h2>Input Display Example</h2>
+
+    Enter Your Name:
+    <input type="text" [(ngModel)]="name">
+
+    <h3>Your Name is: {{name}}</h3>
   `
 })
-export class AppComponent {}
+export class AppComponent {
+  name: string = '';
+}
