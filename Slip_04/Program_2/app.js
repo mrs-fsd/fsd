@@ -1,29 +1,29 @@
+
 const express = require("express");
 const app = express();
 
-// Built-in middleware to parse JSON and form data.
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Validation middleware.
 function validateUser(req, res, next) {
-  const { name, age } = req.body;
+    const { name, age } = req.body;
 
-  if (typeof name !== "string" || name.trim() === "" ||
-      age === undefined || !Number.isFinite(Number(age)) || Number(age) <= 0) {
-    return res.status(400).json({ message: "Invalid input data" });
-  }
+    if (!name || !Number.isInteger(Number(age)) || Number(age) <= 0) {
+        return res.send("Invalid Input Data");
+    }
 
-  next();
+    next();
 }
 
-app.post("/users", validateUser, (req, res) => {
-  res.status(201).json({
-    message: "User added successfully",
-    user: { name: req.body.name.trim(), age: Number(req.body.age) }
-  });
+app.get("/", (req, res) => {
+    res.sendFile(__dirname + "/index.html");
+});
+
+app.post("/user", validateUser, (req, res) => {
+    res.send("User Data Submitted Successfully. Name: " +
+        req.body.name + ", Age: " + req.body.age);
 });
 
 app.listen(3000, () => {
-  console.log("Server running at http://localhost:3000");
+    console.log("Server running on port 3000");
 });
